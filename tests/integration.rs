@@ -2481,6 +2481,13 @@ fn test_broken_string() {
 }
 
 #[test]
+fn test_comments_separate_literals() {
+    assert_eq!(eval("1/*x*/2"), eval("1 2"));
+    assert_eq!(eval("1//x\n2"), eval("1\n2"));
+    assert_eq!(eval("1/*x*/+/*x*/2"), Ok(Value::Int(3)));
+}
+
+#[test]
 fn test_comments() {
     assert_eq!(
         eval(
